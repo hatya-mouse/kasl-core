@@ -21,7 +21,7 @@ use crate::{
     semantic_analysis::decl_collection::{FuncDeclInfo, GlobalDeclCollector},
 };
 
-impl<'a> GlobalDeclCollector<'a> {
+impl<'a> GlobalDeclCollector<'a, '_> {
     pub fn process_stmt(&mut self, stmt: &'a ParserDeclStmt) {
         match &stmt.kind {
             ParserDeclStmtKind::Import { path, alias } => {

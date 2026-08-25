@@ -20,7 +20,7 @@ use crate::{
     semantic_analysis::decl_collection::{GlobalDeclCollector, builders::FuncDeclInfo},
 };
 
-impl GlobalDeclCollector<'_> {
+impl GlobalDeclCollector<'_, '_> {
     pub fn resolve_global_func_decl(&mut self, info: FuncDeclInfo<'_>, decl_range: Range) {
         // Check if a function with the same name already exists
         if self.is_name_used(info.name) {

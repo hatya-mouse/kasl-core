@@ -17,6 +17,11 @@
 pub mod assert;
 pub mod builders;
 
+use std::{
+    collections::{HashMap, HashSet},
+    path::PathBuf,
+};
+
 use kasl_core::{
     ast_nodes::{
         CompilationData,
@@ -40,7 +45,8 @@ pub struct TestContext {
     pub prog_ctx: ProgramContext,
     pub comp_data: CompilationData,
     pub builtin_registry: BuiltinRegistry,
-    pub comp_state: CompilerState,
+    pub imported_paths: HashSet<PathBuf>,
+    pub virtual_files: HashMap<PathBuf, String>,
 }
 
 impl Default for TestContext {
@@ -50,7 +56,8 @@ impl Default for TestContext {
             prog_ctx: ProgramContext::default(),
             comp_data: CompilationData::default(),
             builtin_registry: BuiltinRegistry::default(),
-            comp_state: CompilerState::default(),
+            imported_paths: HashSet::new(),
+            virtual_files: HashMap::new(),
         };
         let root_namespace_id = test_ctx.prog_ctx.namespace_registry.get_root_namespace_id();
         test_ctx
@@ -70,11 +77,13 @@ pub fn collect_global_decls(
     statements: &[ParserDeclStmt],
 ) -> Result<(), Vec<ErrorRecord>> {
     let root_namespace_id = test_ctx.prog_ctx.namespace_registry.get_root_namespace_id();
+    let mut comp_state =
+        CompilerState::new(&mut test_ctx.imported_paths, &mut test_ctx.virtual_files);
     let mut global_decl_collector = GlobalDeclCollector::new(
         &mut test_ctx.ec,
         &mut test_ctx.prog_ctx,
         &mut test_ctx.comp_data,
-        &test_ctx.comp_state,
+        &mut comp_state,
         &test_ctx.builtin_registry,
         root_namespace_id,
     );

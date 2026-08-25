@@ -20,7 +20,7 @@ use crate::{
     semantic_analysis::{decl_collection::GlobalDeclCollector, expr_engine::resolve_expr},
 };
 
-impl GlobalDeclCollector<'_> {
+impl GlobalDeclCollector<'_, '_> {
     pub fn resolve_input(
         &mut self,
         name: &str,

@@ -24,7 +24,7 @@ use crate::{
     semantic_analysis::decl_collection::{GlobalDeclCollector, builders::FuncDeclInfo},
 };
 
-impl<'a> GlobalDeclCollector<'a> {
+impl<'a> GlobalDeclCollector<'a, '_> {
     pub fn resolve_struct_decl(
         &mut self,
         name: &str,

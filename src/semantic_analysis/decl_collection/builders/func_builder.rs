@@ -27,7 +27,7 @@ use crate::{
 };
 use std::collections::HashSet;
 
-impl GlobalDeclCollector<'_> {
+impl GlobalDeclCollector<'_, '_> {
     pub fn build_func(
         &mut self,
         func_type: FunctionType,

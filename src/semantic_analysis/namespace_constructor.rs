@@ -27,11 +27,11 @@ use crate::{
 use peg::{error::ParseError, str::LineCol};
 
 /// Constructs a single namespace from a raw source code string.
-pub struct NameSpaceConstructor<'a> {
+pub struct NameSpaceConstructor<'a, 'b> {
     ec: &'a mut ErrorCollector,
     prog_ctx: &'a mut ProgramContext,
     comp_data: &'a mut CompilationData,
-    comp_state: CompilerState,
+    comp_state: CompilerState<'b>,
     builtin_registry: &'a BuiltinRegistry,
 
     code: String,
@@ -39,12 +39,12 @@ pub struct NameSpaceConstructor<'a> {
     namespace_id: NameSpaceID,
 }
 
-impl<'a> NameSpaceConstructor<'a> {
+impl<'a, 'b> NameSpaceConstructor<'a, 'b> {
     pub fn new(
         ec: &'a mut ErrorCollector,
         prog_ctx: &'a mut ProgramContext,
         comp_data: &'a mut CompilationData,
-        comp_state: CompilerState,
+        comp_state: CompilerState<'b>,
         builtin_registry: &'a BuiltinRegistry,
         namespace_id: NameSpaceID,
     ) -> Self {
@@ -76,7 +76,7 @@ impl<'a> NameSpaceConstructor<'a> {
             self.ec,
             self.prog_ctx,
             self.comp_data,
-            &self.comp_state,
+            &mut self.comp_state,
             self.builtin_registry,
             self.namespace_id,
         );

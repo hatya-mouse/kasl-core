@@ -21,7 +21,7 @@ use crate::{
     semantic_analysis::{decl_collection::GlobalDeclCollector, utils::resolve_type},
 };
 
-impl GlobalDeclCollector<'_> {
+impl GlobalDeclCollector<'_, '_> {
     pub fn resolve_typealias(&mut self, alias: &str, target: &ParserTypeName, decl_range: Range) {
         // Resolve the target type
         let resolved_target = match resolve_type(self.current_namespace, self.prog_ctx, target) {

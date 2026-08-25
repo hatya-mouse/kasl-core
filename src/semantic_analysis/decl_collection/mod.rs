@@ -32,23 +32,23 @@ use crate::{
 };
 
 /// Collects the top level declarations such as `input`, `output`, `state`, `func`, etc.
-pub struct GlobalDeclCollector<'a> {
+pub struct GlobalDeclCollector<'a, 'b> {
     ec: &'a mut ErrorCollector,
     prog_ctx: &'a mut ProgramContext,
     comp_data: &'a mut CompilationData,
-    comp_state: &'a CompilerState,
+    comp_state: &'a mut CompilerState<'b>,
     builtin_registry: &'a BuiltinRegistry,
 
     current_namespace: NameSpaceID,
     current_scope_id: ScopeID,
 }
 
-impl<'a> GlobalDeclCollector<'a> {
+impl<'a, 'b> GlobalDeclCollector<'a, 'b> {
     pub fn new(
         ec: &'a mut ErrorCollector,
         prog_ctx: &'a mut ProgramContext,
         comp_data: &'a mut CompilationData,
-        comp_state: &'a CompilerState,
+        comp_state: &'a mut CompilerState<'b>,
         builtin_registry: &'a BuiltinRegistry,
         current_namespace: NameSpaceID,
     ) -> Self {

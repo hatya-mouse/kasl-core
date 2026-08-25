@@ -33,7 +33,10 @@ use crate::{
     },
 };
 use kasl_ir::Function;
-use std::path::PathBuf;
+use std::{
+    collections::{HashMap, HashSet},
+    path::PathBuf,
+};
 
 /// The main compiler struct that manages the entire compilation process, from parsing to code generation.
 ///
@@ -88,7 +91,13 @@ pub struct KaslCompiler {
     ec: ErrorCollector,
     /// The current program context, which mainly holds the constructed AST and related information.
     prog_ctx: ProgramContext,
-    comp_state: CompilerState,
+
+    /// The search paths for the compiler to look for imported modules.
+    search_paths: Vec<PathBuf>,
+    /// The imported paths that have been compiled already, to avoid duplicate compilation.
+    imported_paths: HashSet<PathBuf>,
+    /// The virtual files that have been added to the compiler state.
+    virtual_files: HashMap<PathBuf, String>,
 
     /// The raw declarations parsed from the KASL code.
     parser_decl_stmts: Vec<ParserDeclStmt>,
@@ -97,22 +106,22 @@ pub struct KaslCompiler {
 impl KaslCompiler {
     /// Adds a search path for the compiler to look for imported modules.
     pub fn add_search_path(&mut self, path: PathBuf) {
-        self.comp_state.child_search_paths.push(path);
+        self.search_paths.push(path);
     }
 
     /// Sets the search paths for the compiler to look for imported modules, replacing any existing paths.
     pub fn set_search_paths(&mut self, paths: Vec<PathBuf>) {
-        self.comp_state.child_search_paths = paths;
+        self.search_paths = paths;
     }
 
     /// Clears all search paths for the compiler.
     pub fn clear_search_paths(&mut self) {
-        self.comp_state.child_search_paths.clear();
+        self.search_paths.clear();
     }
 
     /// Adds a virtual file to the compiler state.
     pub fn add_virtual_file(&mut self, path: PathBuf, content: String) {
-        self.comp_state.virtual_files.insert(path, content);
+        self.virtual_files.insert(path, content);
     }
 
     /// Returns a reference to the program context in the compiler.
@@ -141,13 +150,17 @@ impl KaslCompiler {
         let mut comp_data = CompilationData::default();
         let builtin_registry = BuiltinRegistry::default();
 
+        // Create a compiler state
+        let mut comp_state = CompilerState::new(&mut self.imported_paths, &mut self.virtual_files)
+            .with_search_paths(self.search_paths.clone());
+
         // 1. Collect global declarations
         let root_namespace = self.prog_ctx.namespace_registry.get_root_namespace_id();
         let mut global_decl_collector = GlobalDeclCollector::new(
             &mut self.ec,
             &mut self.prog_ctx,
             &mut comp_data,
-            &self.comp_state,
+            &mut comp_state,
             &builtin_registry,
             root_namespace,
         );

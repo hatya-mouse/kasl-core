@@ -19,7 +19,7 @@ use crate::{
     semantic_analysis::decl_collection::{GlobalDeclCollector, builders::FuncDeclInfo},
 };
 
-impl GlobalDeclCollector<'_> {
+impl GlobalDeclCollector<'_, '_> {
     pub fn resolve_member_func_decl(
         &mut self,
         struct_id: StructID,

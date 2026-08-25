@@ -24,7 +24,7 @@ use crate::{
     },
 };
 
-impl GlobalDeclCollector<'_> {
+impl GlobalDeclCollector<'_, '_> {
     pub fn resolve_def_val_global(
         &mut self,
         type_annotation: &Option<ParserTypeName>,

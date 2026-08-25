@@ -64,9 +64,27 @@ pub struct CompilationData {
     pub op_flow_graphs: HashMap<OperatorID, FlowGraph>,
 }
 
-#[derive(Debug, Default, Clone)]
-pub struct CompilerState {
+#[derive(Debug)]
+pub struct CompilerState<'a> {
     pub child_search_paths: Vec<PathBuf>,
-    pub imported_paths: HashSet<PathBuf>,
-    pub virtual_files: HashMap<PathBuf, String>,
+    pub imported_paths: &'a mut HashSet<PathBuf>,
+    pub virtual_files: &'a mut HashMap<PathBuf, String>,
+}
+
+impl<'a> CompilerState<'a> {
+    pub fn new(
+        imported_paths: &'a mut HashSet<PathBuf>,
+        virtual_files: &'a mut HashMap<PathBuf, String>,
+    ) -> Self {
+        Self {
+            child_search_paths: Vec::new(),
+            imported_paths,
+            virtual_files,
+        }
+    }
+
+    pub fn with_search_paths(mut self, paths: Vec<PathBuf>) -> Self {
+        self.child_search_paths = paths;
+        self
+    }
 }

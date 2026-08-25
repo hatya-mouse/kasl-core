@@ -24,7 +24,7 @@ use crate::{
     semantic_analysis::decl_collection::GlobalDeclCollector,
 };
 
-impl GlobalDeclCollector<'_> {
+impl GlobalDeclCollector<'_, '_> {
     pub fn resolve_prefix_define(&mut self, symbol: &str, props: &PrefixOperatorProperties) {
         if let Err(error_kind) = self
             .prog_ctx

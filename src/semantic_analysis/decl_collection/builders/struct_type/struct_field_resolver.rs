@@ -23,7 +23,7 @@ use crate::{
     semantic_analysis::decl_collection::GlobalDeclCollector,
 };
 
-impl GlobalDeclCollector<'_> {
+impl GlobalDeclCollector<'_, '_> {
     pub fn resolve_struct_field(
         &mut self,
         struct_id: StructID,

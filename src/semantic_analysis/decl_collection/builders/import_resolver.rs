@@ -29,7 +29,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-impl GlobalDeclCollector<'_> {
+impl GlobalDeclCollector<'_, '_> {
     /// Resolves import statement.
     pub fn resolve_import(
         &mut self,
@@ -97,8 +97,7 @@ impl GlobalDeclCollector<'_> {
         full_path: PathBuf,
     ) -> ErrorCollector {
         // Add the imported path to the set of paths to search for imports
-        let mut imported_paths = self.comp_state.imported_paths.clone();
-        imported_paths.insert(full_path.clone());
+        self.comp_state.imported_paths.insert(full_path.clone());
 
         // Get the parent directory of the imported path and add it to the child search paths
         let mut child_search_paths = self.comp_state.child_search_paths.clone();
@@ -121,8 +120,8 @@ impl GlobalDeclCollector<'_> {
         // Create a new compiler state
         let comp_state = CompilerState {
             child_search_paths,
-            imported_paths,
-            virtual_files: self.comp_state.virtual_files.clone(),
+            imported_paths: self.comp_state.imported_paths,
+            virtual_files: self.comp_state.virtual_files,
         };
 
         // Create a constructor and pass the program to it

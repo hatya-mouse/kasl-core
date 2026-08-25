@@ -26,7 +26,7 @@ use crate::{
     semantic_analysis::{decl_collection::GlobalDeclCollector, utils::resolve_type},
 };
 
-impl GlobalDeclCollector<'_> {
+impl GlobalDeclCollector<'_, '_> {
     pub fn resolve_operator_func(
         &mut self,
         op_type: &ParserOperatorType,
