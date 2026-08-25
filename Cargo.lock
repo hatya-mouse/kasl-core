@@ -404,7 +404,7 @@ dependencies = [
 
 [[package]]
 name = "kasl-core"
-version = "0.1.28"
+version = "0.1.29"
 dependencies = [
  "hashbrown 0.16.1",
  "insta",
