@@ -80,6 +80,16 @@ impl GlobalDeclCollector<'_, '_> {
             return;
         }
 
+        // If the module has already been compiled but not a cyclic dependency, make a module available in the current namespace and skip compilation
+        if let Some(namespace_id) = self.comp_state.imported_paths.get(&full_path) {
+            self.prog_ctx.namespace_registry.add_namespace_alias(
+                module_name,
+                *namespace_id,
+                self.current_namespace,
+            );
+            return;
+        }
+
         // Compile the imported program and collect errors in it
         let child_ec = self.compile_imported_program(program, module_name, full_path);
 
@@ -96,9 +106,6 @@ impl GlobalDeclCollector<'_, '_> {
         module_name: String,
         full_path: PathBuf,
     ) -> ErrorCollector {
-        // Add the imported path to the set of paths to search for imports
-        self.comp_state.imported_paths.insert(full_path.clone());
-
         // Get the parent directory of the imported path and add it to the child search paths
         let mut child_search_paths = self.comp_state.child_search_paths.clone();
         if let Some(parent_path) = full_path.parent() {
@@ -114,8 +121,10 @@ impl GlobalDeclCollector<'_, '_> {
             .scope_registry
             .create_global_scope(namespace_id);
 
-        // Create a new error collector for the imported program
-        let mut ec = ErrorCollector::default();
+        // Add the imported path to the set of paths to search for imports
+        self.comp_state
+            .imported_paths
+            .insert(full_path.clone(), namespace_id);
 
         // Create a new compiler state
         let mut new_active_imports = self.comp_state.active_imports.clone();
@@ -126,6 +135,9 @@ impl GlobalDeclCollector<'_, '_> {
             virtual_files: self.comp_state.virtual_files,
             active_imports: new_active_imports,
         };
+
+        // Create a new error collector for the imported program
+        let mut ec = ErrorCollector::default();
 
         // Create a constructor and pass the program to it
         let mut constructor = NameSpaceConstructor::new(

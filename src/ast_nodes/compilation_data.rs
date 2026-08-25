@@ -15,7 +15,7 @@
 //
 
 use crate::ast_nodes::{
-    FunctionID, OperatorContext, OperatorID, ScopeRegistry,
+    FunctionID, NameSpaceID, OperatorContext, OperatorID, ScopeRegistry,
     flow_graph::FlowGraph,
     namespace_registry::NameSpaceRegistry,
     scope_manager::ScopeGraph,
@@ -68,17 +68,17 @@ pub struct CompilationData {
 pub struct CompilerState<'a> {
     /// The search paths for the compiler to look for imported files.
     pub child_search_paths: Vec<PathBuf>,
-    /// The imported paths that have been compiled already, to avoid duplicate compilation.
-    pub imported_paths: &'a mut HashSet<PathBuf>,
+    /// Modules that have been compiled already, and their corresponding namespace ID.
+    pub imported_paths: &'a mut HashMap<PathBuf, NameSpaceID>,
     /// The virtual files that have been added to the compiler state.
     pub virtual_files: &'a mut HashMap<PathBuf, String>,
-    /// The set of the compiler's active imports, which is used to detect circular imports.
+    /// Modules currently being compiled in the current import chain.
     pub active_imports: HashSet<PathBuf>,
 }
 
 impl<'a> CompilerState<'a> {
     pub fn new(
-        imported_paths: &'a mut HashSet<PathBuf>,
+        imported_paths: &'a mut HashMap<PathBuf, NameSpaceID>,
         virtual_files: &'a mut HashMap<PathBuf, String>,
     ) -> Self {
         Self {

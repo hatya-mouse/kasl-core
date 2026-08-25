@@ -19,7 +19,7 @@
 use crate::{
     MAIN_FUNCTION_NAME,
     ast_nodes::{
-        CompilationData, Range,
+        CompilationData, NameSpaceID, Range,
         compilation_data::{CompilerState, ProgramContext},
         scope_manager::IOBlueprint,
     },
@@ -33,10 +33,7 @@ use crate::{
     },
 };
 use kasl_ir::Function;
-use std::{
-    collections::{HashMap, HashSet},
-    path::PathBuf,
-};
+use std::{collections::HashMap, path::PathBuf};
 
 /// The main compiler struct that manages the entire compilation process, from parsing to code generation.
 ///
@@ -95,7 +92,7 @@ pub struct KaslCompiler {
     /// The search paths for the compiler to look for imported modules.
     search_paths: Vec<PathBuf>,
     /// The imported paths that have been compiled already, to avoid duplicate compilation.
-    imported_paths: HashSet<PathBuf>,
+    imported_paths: HashMap<PathBuf, NameSpaceID>,
     /// The virtual files that have been added to the compiler state.
     virtual_files: HashMap<PathBuf, String>,
 

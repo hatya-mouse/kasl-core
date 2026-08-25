@@ -17,14 +17,9 @@
 pub mod assert;
 pub mod builders;
 
-use std::{
-    collections::{HashMap, HashSet},
-    path::PathBuf,
-};
-
 use kasl_core::{
     ast_nodes::{
-        CompilationData,
+        CompilationData, NameSpaceID,
         compilation_data::{CompilerState, ProgramContext},
         scope_manager::IOBlueprint,
     },
@@ -39,13 +34,14 @@ use kasl_core::{
     },
 };
 use kasl_cranelift_backend::CraneliftBackend;
+use std::{collections::HashMap, path::PathBuf};
 
 pub struct TestContext {
     pub ec: ErrorCollector,
     pub prog_ctx: ProgramContext,
     pub comp_data: CompilationData,
     pub builtin_registry: BuiltinRegistry,
-    pub imported_paths: HashSet<PathBuf>,
+    pub imported_paths: HashMap<PathBuf, NameSpaceID>,
     pub virtual_files: HashMap<PathBuf, String>,
 }
 
@@ -56,7 +52,7 @@ impl Default for TestContext {
             prog_ctx: ProgramContext::default(),
             comp_data: CompilationData::default(),
             builtin_registry: BuiltinRegistry::default(),
-            imported_paths: HashSet::new(),
+            imported_paths: HashMap::new(),
             virtual_files: HashMap::new(),
         };
         let root_namespace_id = test_ctx.prog_ctx.namespace_registry.get_root_namespace_id();

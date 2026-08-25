@@ -76,6 +76,7 @@ impl NameSpaceRegistry {
 
     // --- REGISTRATION ---
 
+    /// Registers a new namespace under the given parent namespace and returns newly issued namespace ID.
     pub fn register_namespace(&mut self, name: String, parent: Option<NameSpaceID>) -> NameSpaceID {
         let id = self.generate_namespace_id();
         let namespace = NameSpace::new(id);
@@ -88,6 +89,17 @@ impl NameSpaceRegistry {
             parent.add_child(name, id);
         }
         id
+    }
+
+    pub fn add_namespace_alias(
+        &mut self,
+        alias: String,
+        namespace_id: NameSpaceID,
+        parent: NameSpaceID,
+    ) {
+        if let Some(parent) = self.namespaces.get_mut(&parent) {
+            parent.add_child(alias, namespace_id);
+        }
     }
 
     // --- NAMESPACE RESOLUTION ---
