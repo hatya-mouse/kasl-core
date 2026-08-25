@@ -349,11 +349,7 @@ version = "0.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
 dependencies = [
- "allocator-api2",
- "equivalent",
  "foldhash",
- "serde",
- "serde_core",
 ]
 
 [[package]]
@@ -361,6 +357,13 @@ name = "hashbrown"
 version = "0.17.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
+dependencies = [
+ "allocator-api2",
+ "equivalent",
+ "foldhash",
+ "serde",
+ "serde_core",
+]
 
 [[package]]
 name = "heck"
@@ -404,9 +407,9 @@ dependencies = [
 
 [[package]]
 name = "kasl-core"
-version = "0.1.30"
+version = "0.1.31"
 dependencies = [
- "hashbrown 0.16.1",
+ "hashbrown 0.17.1",
  "insta",
  "kasl-cranelift-backend",
  "kasl-ir",
@@ -419,9 +422,9 @@ dependencies = [
 
 [[package]]
 name = "kasl-cranelift-backend"
-version = "0.1.7"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "28b22ae406d86f700b735366d5efb93d9de36f543d93aa4231e12c205fea06f0"
+checksum = "2da32f810ebc324e6af427a612b38cf775d2fcc69fb35146a7bffda191aae45f"
 dependencies = [
  "cranelift",
  "cranelift-codegen",
