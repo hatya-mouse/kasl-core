@@ -66,9 +66,14 @@ pub struct CompilationData {
 
 #[derive(Debug)]
 pub struct CompilerState<'a> {
+    /// The search paths for the compiler to look for imported files.
     pub child_search_paths: Vec<PathBuf>,
+    /// The imported paths that have been compiled already, to avoid duplicate compilation.
     pub imported_paths: &'a mut HashSet<PathBuf>,
+    /// The virtual files that have been added to the compiler state.
     pub virtual_files: &'a mut HashMap<PathBuf, String>,
+    /// The set of the compiler's active imports, which is used to detect circular imports.
+    pub active_imports: HashSet<PathBuf>,
 }
 
 impl<'a> CompilerState<'a> {
@@ -80,6 +85,7 @@ impl<'a> CompilerState<'a> {
             child_search_paths: Vec::new(),
             imported_paths,
             virtual_files,
+            active_imports: HashSet::new(),
         }
     }
 

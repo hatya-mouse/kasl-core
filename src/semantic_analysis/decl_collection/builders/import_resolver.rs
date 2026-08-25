@@ -71,7 +71,7 @@ impl GlobalDeclCollector<'_, '_> {
         }
 
         // If the path is already in the set of imported paths, skip it and throw an error
-        if self.comp_state.imported_paths.contains(&full_path) {
+        if self.comp_state.active_imports.contains(&full_path) {
             self.ec.cyclic_dependency(
                 decl_range,
                 Ph::GlobalDeclCollection,
@@ -118,10 +118,13 @@ impl GlobalDeclCollector<'_, '_> {
         let mut ec = ErrorCollector::default();
 
         // Create a new compiler state
+        let mut new_active_imports = self.comp_state.active_imports.clone();
+        new_active_imports.insert(full_path);
         let comp_state = CompilerState {
             child_search_paths,
             imported_paths: self.comp_state.imported_paths,
             virtual_files: self.comp_state.virtual_files,
+            active_imports: new_active_imports,
         };
 
         // Create a constructor and pass the program to it

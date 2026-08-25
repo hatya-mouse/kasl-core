@@ -201,7 +201,7 @@ pub enum ParserTypeName {
 impl Display for ParserTypeName {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            ParserTypeName::SymbolPath(path) => write!(f, "{}", &path.to_string()),
+            ParserTypeName::SymbolPath(path) => write!(f, "{}", path),
             ParserTypeName::Array(item_type, count) => {
                 write!(f, "[{}; {}]", item_type, count)
             }
