@@ -20,7 +20,12 @@ use crate::{
 };
 
 impl ErrorCollector {
-    pub(crate) fn type_not_found(&mut self, range: Range, phase: Phase, type_name: String) {
+    pub(in crate::semantic_analysis) fn type_not_found(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        type_name: String,
+    ) {
         self.emit(
             EK::TypeNotFound,
             range,
@@ -30,7 +35,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn non_bool_type_for_condition(
+    pub(in crate::semantic_analysis) fn non_bool_type_for_condition(
         &mut self,
         range: Range,
         phase: Phase,
@@ -45,7 +50,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn return_type_mismatch(
+    pub(in crate::semantic_analysis) fn return_type_mismatch(
         &mut self,
         range: Range,
         phase: Phase,
@@ -61,7 +66,11 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn return_value_for_no_return_func(&mut self, range: Range, phase: Phase) {
+    pub(in crate::semantic_analysis) fn return_value_for_no_return_func(
+        &mut self,
+        range: Range,
+        phase: Phase,
+    ) {
         self.emit(
             EK::ReturnValueForNoReturnFunc,
             range,
@@ -71,7 +80,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn return_without_value_for_return_func(
+    pub(in crate::semantic_analysis) fn return_without_value_for_return_func(
         &mut self,
         range: Range,
         phase: Phase,
@@ -86,7 +95,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn subscript_on_non_array(&mut self, range: Range, phase: Phase, type_name: String) {
+    pub(in crate::semantic_analysis) fn subscript_on_non_array(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        type_name: String,
+    ) {
         self.emit(
             EK::SubscriptOnNonArray,
             range,
@@ -96,7 +110,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn non_integer_in_subscript(
+    pub(in crate::semantic_analysis) fn non_integer_in_subscript(
         &mut self,
         range: Range,
         phase: Phase,
@@ -111,7 +125,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn non_integer_for_array_count(
+    pub(in crate::semantic_analysis) fn non_integer_for_array_count(
         &mut self,
         range: Range,
         phase: Phase,
@@ -126,7 +140,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn non_integer_for_loop_count(
+    pub(in crate::semantic_analysis) fn non_integer_for_loop_count(
         &mut self,
         range: Range,
         phase: Phase,
@@ -141,7 +155,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn array_item_type_mismatch(
+    pub(in crate::semantic_analysis) fn array_item_type_mismatch(
         &mut self,
         range: Range,
         phase: Phase,

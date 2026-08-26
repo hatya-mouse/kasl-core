@@ -20,7 +20,12 @@ use crate::{
 };
 
 impl ErrorCollector {
-    pub(crate) fn import_not_found(&mut self, range: Range, phase: Phase, path: String) {
+    pub(in crate::semantic_analysis) fn import_not_found(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        path: String,
+    ) {
         self.emit(
             EK::ImportNotFound,
             range,
@@ -30,7 +35,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn invalid_import_name(&mut self, range: Range, phase: Phase, path: String) {
+    pub(in crate::semantic_analysis) fn invalid_import_name(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        path: String,
+    ) {
         self.emit(
             EK::InvalidImportName,
             range,
@@ -40,7 +50,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn cyclic_dependency(&mut self, range: Range, phase: Phase, path: String) {
+    pub(in crate::semantic_analysis) fn cyclic_dependency(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        path: String,
+    ) {
         self.emit(
             EK::CyclicDependency,
             range,

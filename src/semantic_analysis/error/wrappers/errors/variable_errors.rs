@@ -20,7 +20,11 @@ use crate::{
 };
 
 impl ErrorCollector {
-    pub(crate) fn no_type_annotation_or_def_val(&mut self, range: Range, phase: Phase) {
+    pub(in crate::semantic_analysis) fn no_type_annotation_or_def_val(
+        &mut self,
+        range: Range,
+        phase: Phase,
+    ) {
         self.emit(
             EK::NoTypeAnnotationOrDefVal,
             range,
@@ -30,7 +34,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn var_not_found(&mut self, range: Range, phase: Phase, var_name: &str) {
+    pub(in crate::semantic_analysis) fn var_not_found(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        var_name: &str,
+    ) {
         self.emit(
             EK::VarNotFound,
             range,
@@ -40,7 +49,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn type_annotation_mismatch(
+    pub(in crate::semantic_analysis) fn type_annotation_mismatch(
         &mut self,
         range: Range,
         phase: Phase,
@@ -56,7 +65,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn duplicate_name(&mut self, range: Range, phase: Phase, name: &str) {
+    pub(in crate::semantic_analysis) fn duplicate_name(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        name: &str,
+    ) {
         self.emit(
             EK::DuplicateName,
             range,
@@ -66,7 +80,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn immutable_assignment(&mut self, range: Range, phase: Phase, var_name: &str) {
+    pub(in crate::semantic_analysis) fn immutable_assignment(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        var_name: &str,
+    ) {
         self.emit(
             EK::ImmutableAssignment,
             range,
@@ -76,15 +95,19 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn static_var_access(&mut self, range: Range, phase: Phase) {
+    pub(in crate::semantic_analysis) fn static_var_access(&mut self, range: Range, phase: Phase) {
         self.emit(EK::StaticVarAccess, range, phase, Sv::Error, Pl::None);
     }
 
-    pub(crate) fn builtin_var_access(&mut self, range: Range, phase: Phase) {
+    pub(in crate::semantic_analysis) fn builtin_var_access(&mut self, range: Range, phase: Phase) {
         self.emit(EK::BuiltinVarAccess, range, phase, Sv::Error, Pl::None);
     }
 
-    pub(crate) fn non_constant_for_array_count(&mut self, range: Range, phase: Phase) {
+    pub(in crate::semantic_analysis) fn non_constant_for_array_count(
+        &mut self,
+        range: Range,
+        phase: Phase,
+    ) {
         self.emit(
             EK::NonConstantForArrayCount,
             range,
@@ -94,7 +117,11 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn non_constant_for_loop_count(&mut self, range: Range, phase: Phase) {
+    pub(in crate::semantic_analysis) fn non_constant_for_loop_count(
+        &mut self,
+        range: Range,
+        phase: Phase,
+    ) {
         self.emit(
             EK::NonConstantForLoopCount,
             range,

@@ -20,7 +20,7 @@ use crate::{
 };
 
 impl ErrorCollector {
-    pub(crate) fn global_func_cannot_be_static(
+    pub(in crate::semantic_analysis) fn global_func_cannot_be_static(
         &mut self,
         range: Range,
         phase: Phase,
@@ -35,7 +35,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn func_not_found(&mut self, range: Range, phase: Phase, func_name: &str) {
+    pub(in crate::semantic_analysis) fn func_not_found(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        func_name: &str,
+    ) {
         self.emit(
             EK::FuncNotFound,
             range,
@@ -45,7 +50,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn arg_order_incorrect(&mut self, range: Range, phase: Phase, param_label: &str) {
+    pub(in crate::semantic_analysis) fn arg_order_incorrect(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        param_label: &str,
+    ) {
         self.emit(
             EK::ArgOrderIncorrect,
             range,
@@ -55,7 +65,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn duplicate_arg_is_given(&mut self, range: Range, phase: Phase, param_label: &str) {
+    pub(in crate::semantic_analysis) fn duplicate_arg_is_given(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        param_label: &str,
+    ) {
         self.emit(
             EK::DuplicateArgIsGiven,
             range,
@@ -65,7 +80,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn extra_arg(&mut self, range: Range, phase: Phase, desired_count: usize) {
+    pub(in crate::semantic_analysis) fn extra_arg(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        desired_count: usize,
+    ) {
         self.emit(
             EK::ExtraArg,
             range,
@@ -75,7 +95,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn missing_arg(&mut self, range: Range, phase: Phase, param_name: &str) {
+    pub(in crate::semantic_analysis) fn missing_arg(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        param_name: &str,
+    ) {
         self.emit(
             EK::MissingArg,
             range,
@@ -85,7 +110,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn missing_arg_label(
+    pub(in crate::semantic_analysis) fn missing_arg_label(
         &mut self,
         range: Range,
         phase: Phase,
@@ -101,7 +126,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn arg_type_mismatch(
+    pub(in crate::semantic_analysis) fn arg_type_mismatch(
         &mut self,
         range: Range,
         phase: Phase,
@@ -118,7 +143,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn arg_label_not_found(&mut self, range: Range, phase: Phase, passed_label: &str) {
+    pub(in crate::semantic_analysis) fn arg_label_not_found(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        passed_label: &str,
+    ) {
         self.emit(
             EK::ArgLabelNotFound,
             range,
@@ -128,15 +158,15 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn recursive_call(&mut self, range: Range, phase: Phase) {
+    pub(in crate::semantic_analysis) fn recursive_call(&mut self, range: Range, phase: Phase) {
         self.emit(EK::RecursiveCall, range, phase, Sv::Error, Pl::None);
     }
 
-    pub(crate) fn missing_return(&mut self, range: Range, phase: Phase) {
+    pub(in crate::semantic_analysis) fn missing_return(&mut self, range: Range, phase: Phase) {
         self.emit(EK::MissingReturn, range, phase, Sv::Error, Pl::None);
     }
 
-    pub(crate) fn static_call_of_instance_func(
+    pub(in crate::semantic_analysis) fn static_call_of_instance_func(
         &mut self,
         range: Range,
         phase: Phase,
@@ -151,7 +181,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn builtin_func_not_found(&mut self, range: Range, phase: Phase, func_name: &str) {
+    pub(in crate::semantic_analysis) fn builtin_func_not_found(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        func_name: &str,
+    ) {
         self.emit(
             EK::BuiltinFuncNotFound,
             range,
@@ -161,7 +196,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn builtin_arg_type_mismatch(
+    pub(in crate::semantic_analysis) fn builtin_arg_type_mismatch(
         &mut self,
         range: Range,
         phase: Phase,

@@ -142,8 +142,25 @@ impl KaslCompiler {
         Ok(())
     }
 
+    /// Lints the given KASL code and returns any warnings or errors found during the linting process.
+    pub fn lint(&mut self) -> Vec<ErrorRecord> {
+        self.process_and_analyze();
+        self.ec.get_records()
+    }
+
     /// Builds the program from the stored declarations, and returns an `IOBlueprint` that represents the program's inputs outputs and states structure.
     pub fn build(&mut self) -> Result<(IOBlueprint, Vec<ErrorRecord>), Vec<ErrorRecord>> {
+        self.process_and_analyze();
+
+        // Build an IOBlueprint
+        let blueprint_builder = BlueprintBuilder::new(&self.prog_ctx);
+        let blueprint = blueprint_builder.build();
+
+        self.ec.as_result().map(|warnings| (blueprint, warnings))
+    }
+
+    /// Processes and analyzes the stored declarations, performing semantic analysis and building the necessary data structures for the program.
+    fn process_and_analyze(&mut self) {
         let mut comp_data = CompilationData::default();
         let builtin_registry = BuiltinRegistry::default();
 
@@ -185,12 +202,6 @@ impl KaslCompiler {
         let mut scope_analyzer =
             ScopeGraphAnalyzer::new(&mut self.ec, &self.prog_ctx, &mut comp_data.scope_graph);
         scope_analyzer.analyze_all();
-
-        // 5. Build an IOBlueprint
-        let blueprint_builder = BlueprintBuilder::new(&self.prog_ctx);
-        let blueprint = blueprint_builder.build();
-
-        self.ec.as_result().map(|warnings| (blueprint, warnings))
     }
 
     /// Translates the program into KASL-IR, an intermediate representation for KASL language.

@@ -24,7 +24,7 @@ use std::collections::HashMap;
 /// Often called `ec` in the codebase.
 #[derive(Debug, Clone)]
 pub struct ErrorCollector {
-    pub records: HashMap<ErrorKey, ErrorRecord>,
+    pub(in crate::semantic_analysis) records: HashMap<ErrorKey, ErrorRecord>,
 }
 
 impl Default for ErrorCollector {
@@ -83,6 +83,10 @@ impl ErrorCollector {
         } else {
             Ok(self.records.values().cloned().collect())
         }
+    }
+
+    pub fn get_records(&self) -> Vec<ErrorRecord> {
+        self.records.values().cloned().collect()
     }
 
     pub fn has_error(&self) -> bool {

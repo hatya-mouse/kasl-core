@@ -20,7 +20,7 @@ use crate::{
 };
 
 impl ErrorCollector {
-    pub(crate) fn member_access_on_primitive(
+    pub(in crate::semantic_analysis) fn member_access_on_primitive(
         &mut self,
         range: Range,
         phase: Phase,
@@ -35,7 +35,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn member_access_on_array(&mut self, range: Range, phase: Phase, type_name: String) {
+    pub(in crate::semantic_analysis) fn member_access_on_array(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        type_name: String,
+    ) {
         self.emit(
             EK::MemberAccessOnArray,
             range,
@@ -45,7 +50,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn member_field_not_found(
+    pub(in crate::semantic_analysis) fn member_field_not_found(
         &mut self,
         range: Range,
         phase: Phase,
@@ -61,7 +66,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn member_func_not_found(
+    pub(in crate::semantic_analysis) fn member_func_not_found(
         &mut self,
         range: Range,
         phase: Phase,
@@ -77,7 +82,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn struct_cycle(&mut self, range: Range, phase: Phase, struct_name: &str) {
+    pub(in crate::semantic_analysis) fn struct_cycle(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        struct_name: &str,
+    ) {
         self.emit(
             EK::StructCycle,
             range,
@@ -87,7 +97,7 @@ impl ErrorCollector {
         )
     }
 
-    pub(crate) fn arg_for_struct_init(&mut self, range: Range, phase: Phase) {
+    pub(in crate::semantic_analysis) fn arg_for_struct_init(&mut self, range: Range, phase: Phase) {
         self.emit(EK::ArgForStructInit, range, phase, Sv::Error, Pl::None);
     }
 }

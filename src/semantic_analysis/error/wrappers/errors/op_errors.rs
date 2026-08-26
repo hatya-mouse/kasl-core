@@ -20,7 +20,12 @@ use crate::{
 };
 
 impl ErrorCollector {
-    pub(crate) fn prefix_op_not_defined(&mut self, range: Range, phase: Phase, symbol: &str) {
+    pub(in crate::semantic_analysis) fn prefix_op_not_defined(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        symbol: &str,
+    ) {
         self.emit(
             EK::PrefixOpNotDefined,
             range,
@@ -30,7 +35,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn infix_or_postfix_op_not_defined(
+    pub(in crate::semantic_analysis) fn infix_or_postfix_op_not_defined(
         &mut self,
         range: Range,
         phase: Phase,
@@ -45,7 +50,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn infix_op_not_found(
+    pub(in crate::semantic_analysis) fn infix_op_not_found(
         &mut self,
         range: Range,
         phase: Phase,
@@ -66,7 +71,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn prefix_op_not_found(
+    pub(in crate::semantic_analysis) fn prefix_op_not_found(
         &mut self,
         range: Range,
         phase: Phase,
@@ -82,7 +87,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn postfix_op_not_found(
+    pub(in crate::semantic_analysis) fn postfix_op_not_found(
         &mut self,
         range: Range,
         phase: Phase,
@@ -98,7 +103,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn op_not_associative(&mut self, range: Range, phase: Phase, symbol: &str) {
+    pub(in crate::semantic_analysis) fn op_not_associative(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        symbol: &str,
+    ) {
         self.emit(
             EK::OpNotAssociative,
             range,
@@ -108,7 +118,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn wrong_param_count_for_infix(
+    pub(in crate::semantic_analysis) fn wrong_param_count_for_infix(
         &mut self,
         range: Range,
         phase: Phase,
@@ -124,7 +134,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn wrong_param_count_for_prefix(
+    pub(in crate::semantic_analysis) fn wrong_param_count_for_prefix(
         &mut self,
         range: Range,
         phase: Phase,
@@ -140,7 +150,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn wrong_param_count_for_postfix(
+    pub(in crate::semantic_analysis) fn wrong_param_count_for_postfix(
         &mut self,
         range: Range,
         phase: Phase,
@@ -156,7 +166,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn duplicate_infix_define(&mut self, range: Range, phase: Phase, op_symbol: &str) {
+    pub(in crate::semantic_analysis) fn duplicate_infix_define(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        op_symbol: &str,
+    ) {
         self.emit(
             EK::DuplicateInfixDefine,
             range,
@@ -166,7 +181,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn duplicate_prefix_define(&mut self, range: Range, phase: Phase, op_symbol: &str) {
+    pub(in crate::semantic_analysis) fn duplicate_prefix_define(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        op_symbol: &str,
+    ) {
         self.emit(
             EK::DuplicatePrefixDefine,
             range,
@@ -176,7 +196,12 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn duplicate_postfix_define(&mut self, range: Range, phase: Phase, op_symbol: &str) {
+    pub(in crate::semantic_analysis) fn duplicate_postfix_define(
+        &mut self,
+        range: Range,
+        phase: Phase,
+        op_symbol: &str,
+    ) {
         self.emit(
             EK::DuplicatePostfixDefine,
             range,
@@ -186,7 +211,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn duplicate_infix_func(
+    pub(in crate::semantic_analysis) fn duplicate_infix_func(
         &mut self,
         range: Range,
         phase: Phase,
@@ -203,7 +228,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn duplicate_prefix_func(
+    pub(in crate::semantic_analysis) fn duplicate_prefix_func(
         &mut self,
         range: Range,
         phase: Phase,
@@ -219,7 +244,7 @@ impl ErrorCollector {
         );
     }
 
-    pub(crate) fn duplicate_postfix_func(
+    pub(in crate::semantic_analysis) fn duplicate_postfix_func(
         &mut self,
         range: Range,
         phase: Phase,

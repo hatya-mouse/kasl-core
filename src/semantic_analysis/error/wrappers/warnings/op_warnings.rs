@@ -20,11 +20,15 @@ use crate::{
 };
 
 impl ErrorCollector {
-    pub(crate) fn label_for_op_param(&mut self, range: Range, phase: Phase) {
+    pub(in crate::semantic_analysis) fn label_for_op_param(&mut self, range: Range, phase: Phase) {
         self.emit(EK::LabelForOpParam, range, phase, Sv::Warning, Pl::None);
     }
 
-    pub(crate) fn def_val_for_op_param(&mut self, range: Range, phase: Phase) {
+    pub(in crate::semantic_analysis) fn def_val_for_op_param(
+        &mut self,
+        range: Range,
+        phase: Phase,
+    ) {
         self.emit(EK::DefValForOpParam, range, phase, Sv::Warning, Pl::None);
     }
 }
