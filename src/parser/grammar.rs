@@ -430,11 +430,11 @@ peg::parser!(pub grammar kasl_parser() for str {
         }
 
     rule integer() -> u32
-        = n:$(['0'..='9']+) { n.parse().unwrap() }
+        = n:$(['0'..='9']+) {? n.parse().map_err(|_| "integer literal is too large") }
 
     rule decimal() -> f32
-        = n:$(['0'..='9']+) "." d:$(['0'..='9']+) {
-            (n.to_owned() + "." + d).parse::<f32>().unwrap()
+        = n:$(['0'..='9']+ "." ['0'..='9']+) {?
+            n.parse::<f32>().map_err(|_| "decimal literal is too large")
         }
 
     rule boolean() -> bool
