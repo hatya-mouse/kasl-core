@@ -13,14 +13,14 @@ name = "kasl_core"
 path = "src/lib.rs"
 
 [dependencies]
-hashbrown = { version = "0.17.1", features = ["serde"] }
+hashbrown = { version = "0.17.2", features = ["serde"] }
 kasl-ir = "0.3.5"
 peg = "0.8.6"
-rust-embed = "8.12.0"
-serde = { version = "1.0.229", features = ["derive"] }
+rust-embed = "8.14.0"
+serde = { version = "1.0.230", features = ["derive"] }
 strum = { version = "0.28.0", features = ["derive"] }
-toml = "1.1.4"
+toml = "1.2.3"
 
 [dev-dependencies]
-insta = { version = "1.48.0", features = ["yaml", "redactions"] }
+insta = { version = "1.49.0", features = ["yaml", "redactions"] }
 kasl-cranelift-backend = "0.1.8"
